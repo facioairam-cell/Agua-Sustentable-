@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Stories - El Misterio de Blackwood</title>
+    <style>
+        :root {
+            --bg-color: #050608;
+            --card-bg: #10141d;
+            --primary-red: #7a0000;
+            --neon-red: #ff3333;
+            --text-light: #d1d5db;
+            --text-muted: #4fecda;
+            --shadow-color: rgba(255, 51, 51, 0.15);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .contenedor {
+            max-width: 650px;
+            width: 100%;
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.9), 0 0 15px var(--shadow-color);
+            border: 1px solid #222530;
+        }
+
+        /* Pantalla de Inicio */
+        .pantalla-inicio {
+            text-align: center;
+            padding: 15px 5px;
+        }
+
+        .titulo-principal {
+            font-size: 3.2rem;
+            color: var(--neon-red);
+            text-shadow: 0 0 15px var(--primary-red);
+            margin: 5px 0;
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+
+        .subtitulo-inicio {
+            font-size: 1.1rem;
+            color: #777;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .creditos-equipo {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #252835;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 35px;
+            text-align: left;
+        }
+
+        .creditos-equipo h3 {
+            margin: 0 0 10px 0;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .creditos-equipo ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 1rem;
+            color: #ccc;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        /* Cabecera del Juego */
+        .header-juego {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed var(--primary-red);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .indicador-nivel {
+            background-color: var(--primary-red);
+            color: white;
+            padding: 6px 14px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        h1 { font-size: 1.5rem; color: #fff; margin: 0; text-transform: uppercase; }
+        h2 { color: var(--text-muted); font-size: 1.25rem; margin-top: 5px; }
+        p { line-height: 1.6; font-size: 1rem; color: #b5b8c0; }
+
+        /* Contenedores de Ilustraciones */
+        .ilustracion {
+            width: 100%;
+            height: 200px;
+            background: #040507;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #1c1e27;
+            overflow: hidden;
+        }
+
+        .opciones {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: #0b0d13;
+            color: #e2e8f0;
+            border: 1px solid #2c3143;
+            padding: 14px 16px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 6px;
+            text-align: left;
+        }
+
+        button:hover {
+            background-color: var(--primary-red);
+            border-color: var(--neon-red);
+            box-shadow: 0 0 10px rgba(255, 42, 42, 0.4);
+        }
+
+        .btn-iniciar {
+            text-align: center !important;
+            font-size: 1.2rem !important;
+            border-color: var(--neon-red) !important;
+            padding: 15px !important;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .oculto { display: none; }
+
+        .inventario {
+            background: #07080c;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            border-left: 4px solid var(--neon-red);
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+
+    <!-- PANTALLA PRINCIPAL -->
+    <div id="pantallaInicio" class="pantalla-inicio">
+        <div class="titulo-principal">BLACK STORIES</div>
+        <div class="subtitulo-inicio">Expediente: Mansión Blackwood</div>
+        
+        <!-- Ilustración Portada Avanzada -->
+        <div class="ilustracion">
+            <svg viewBox="0 0 400 200" width="100%" height="100%">
+                <defs>
+                    <radialGradient id="folderGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#2a1010"/>
+                        <stop offset="100%" stop-color="#040507"/>
+                    </radialGradient>
+                </defs>
+                <rect width="400" height="200" fill="url(#folderGlow)"/>
+                <!-- Carpeta de Expedientes Detallada -->
+                <path d="M60,160 L60,50 L140,50 L160,65 L340,65 L340,160 Z" fill="#b8860b" opacity="0.3" stroke="#ffd700" stroke-width="1"/>
+                <path d="M65,160 L65,58 L335,58 L335,160 Z" fill="#d2b48c" opacity="0.8"/>
+                <!-- Papeles sobresaliendo -->
+                <rect x="80" y="40" width="230" height="110" fill="#f3f4f6" stroke="#ccc"/>
+                <line x1="100" y1="60" x2="290" y2="60" stroke="#999" stroke-width="2"/>
+                <line x1="100" y1="75" x2="260" y2="75" stroke="#999" stroke-width="2"/>
+                <line x1="100" y1="90" x2="280" y2="90" stroke="#999" stroke-width="2"/>
+                <!-- Sello de Clausurado -->
+                <rect x="200" y="100" width="110" height="35" fill="none" stroke="#ff3333" stroke-width="3" rx="4" transform="rotate(-10, 250, 110)"/>
+                <text x="255" y="123" fill="#ff3333" font-size="14" font-weight="bold" text-anchor="middle" font-family="Arial" transform="rotate(-10, 250, 110)">CONFIDENCIAL</text>
+            </svg>
+        </div>
+
+        <button class="btn-iniciar" onclick="comenzarJuego()">INICIAR CASO</button>
+
+        <div class="creditos-equipo">
+            <h3>Equipo de Investigación Forense:</h3>
+            <ul>
+                <li>Itzayana</li>
+                <li>Miranda</li>
+                <li>Airam</li>
+                <li>Gabriela</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- CUERPO PRINCIPAL DEL JUEGO -->
+    <div id="areaJuego" class="oculto">
+        <div class="header-juego">
+            <h1>Black Stories</h1>
+            <div id="badgeNivel" class="indicador-nivel">Nivel 1</div>
+        </div>
+
+        <!-- NIVEL 1 -->
+        <div id="nivel1" class="fase-juego">
+            <h2>Nivel 1: El Cordón Policial</h2>
+            <p>La lluvia cae con fuerza sobre los terrenos de la propiedad. Arthur Blackwood fue encontrado sin vida en el despacho. Tienes pocos minutos antes de que el agua elimine los rastros del patio exterior. ¿Por dónde decides comenzar tu despliegue técnico?</p>
+            <div class="ilustracion">
+                <svg viewBox="0 0 400 200" width="100%" height="100%">
+                    <!-- Fachada Mansión Detallada -->
+                    <rect width="400" height="200" fill="#0b0d13"/>
+                    <path d="M0,200 L400,200 L400,100 L320,60 L200,10 L80,60 L0,100 Z" fill="#181b24"/>
+                    <!-- Ventana rota detallada -->
+                    <rect x="175" y="90" width="50" height="60" fill="#111" stroke="#333" stroke-width="2"/>
+                    <path d="M175,90 L200,120 L185,150 M225,90 L210,130 L225,150" stroke="#fff" stroke-width="1.5" fill="none"/>
+                    <!-- Haz de luz de la linterna -->
+                    <polygon points="50,180 200,110 220,135 50,185" fill="#ffffea" opacity="0.15"/>
+                    <!-- Cinta policial -->
+                    <polygon points="0,170 400,140 400,155 0,185" fill="#ffd700"/>
+                    <text x="200" y="163" fill="#000" font-size="10" font-weight="bold" text-anchor="middle" transform="rotate(-4.3, 200, 163)">CRIME SCENE DO NOT CROSS</text>
+                </svg>
+            </div>
+            <div class="opciones">
+                <button onclick="irNivel2('perimetro')">A) Rastrear el jardín perimetral con linternas de alta potencia.</button>
+                <button onclick="irNivel2('forense')">B) Acceder directo al cuerpo para medir el enfriamiento biológico.</button>
+            </div>
+        </div>
+
+        <!-- NIVEL 2 -->
+        <div id="nivel2" class="fase-juego oculto">
+            <h2>Nivel 2: El Cuerpo del Delito</h2>
+            <div id="descNivel2"></div>
+            <div class="ilustracion">
+                <svg viewBox="0 0 400 200" width="100%" height="100%">
+                    <rect width="400" height="200" fill="#0a0a0f"/>
+                    <!-- Silueta del cuerpo realista en el piso -->
+                    <path d="M120,150 C140,145 160,155 180,150 C200,145 220,150 250,145 L280,150 L300,135 L280,130 C240,135 210,130 180,135 Z" fill="#2d3142" opacity="0.6"/>
+                    <circle cx="115" cy="148" r="12" fill="#2d3142" opacity="0.6"/>
+                    <!-- Escritorio de Madera Noble -->
+                    <rect x="80" y="60" width="240" height="45" fill="#3e2723"/>
+                    <rect x="90" y="105" width="25" height="60" fill="#2d1f1d"/>
+                    <rect x="285" y="105" width="25" height="60" fill="#2d1f1d"/>
+                    <!-- Copa y Reloj con detalles -->
+                    <path d="M140,50 L150,50 L148,42 L142,42 Z" stroke="#ff3333" stroke-width="2" fill="#ff3333" opacity="0.7"/>
+                    <circle cx="230" cy="50" r="8" fill="#ffd700" stroke="#b8860b"/>
+                </svg>
+            </div>
+            <div class="opciones">
+                <button onclick="irNivel3('reloj')">A) Analizar los daños internos en el mecanismo del reloj de bolsillo.</button>
+                <button onclick="irNivel3('veneno')">B) Extraer muestras líquidas de la copa de cristal sobre el escritorio.</button>
+            </div>
+        </div>
+
+        <!-- NIVEL 3 -->
+        <div id="nivel3" class="fase-juego oculto">
+            <h2>Nivel 3: El Laboratorio Químico</h2>
+            <div id="descNivel3"></div>
+            <div class="ilustracion">
+                <svg viewBox="0 0 400 200" width="100%" height="100%">
+                    <rect width="400" height="200" fill="#11141d"/>
+                    <!-- Tubos de ensayo en gradilla -->
+                    <rect x="130" y="130" width="140" height="40" fill="#2a2f3a" rx="4"/>
+                    <!-- Tubo 1 -->
+                    <rect x="150" y="80" width="15" height="60" fill="#e5e7eb" rx="5" opacity="0.4"/>
+                    <rect x="150" y="110" width="15" height="30" fill="#ff3333" rx="2"/>
+                    <!-- Tubo 2 -->
+                    <rect x="190" y="80" width="15" height="60" fill="#e5e7eb" rx="5" opacity="0.4"/>
+                    <rect x="190" y="100" width="15" height="40" fill="#00ffcc" rx="2"/>
+                    <!-- Tubo 3 -->
+                    <rect x="230" y="80" width="15" height="60" fill="#e5e7eb" rx="5" opacity="0.4"/>
+                    <!-- Microscopio lateral detallado -->
+                    <path d="M60,160 L100,160 L90,90 L75,90 Z" fill="#374151"/>
+                    <rect x="65" y="70" width="14" height="40" fill="#9ca3af" transform="rotate(15 65 70)"/>
+                </svg>
+            </div>
+            <div class="opciones">
+                <button onclick="irNivel4('quimico')">A) Aplicar reactivo de azul de Prusia para detectar sales de cianuro.</button>
+                <button onclick="irNivel4('mecanico')">B) Colocar los engranajes bajo el microscopio para buscar marcas de presión forzada.</button>
+            </div>
+        </div>
+
+        <!-- NIVEL 4 -->
+        <div id="nivel4" class="fase-juego oculto">
+            <h2>Nivel 4: Balística Oculta</h2>
+            <div id="descNivel4"></div>
+            <div class="ilustracion">
+                <svg viewBox="0 0 400 200" width="100%" height="100%">
+                    <rect width="400" height="200" fill="#07080c"/>
+                    <!-- Pared de ladrillos con impacto -->
+                    <path d="M0,0 L400,0 L400,200 L0,200 Z" fill="#2d1f1d" opacity="0.4"/>
+                    <circle cx="200" cy="100" r="12" fill="#111"/>
+                    <circle cx="200" cy="100" r="4" fill="#333"/>
+                    <!-- Grietas del impacto -->
+                    <path d="M188,100 L160,95 M212,100 L240,105 M200,88 L205,60 M200,112 L195,140" stroke="#555" stroke-width="2"/>
+                    <!-- Pinza forense extrayendo algo -->
+                    <path d="M290,60 L215,95 L220,100 L295,65 Z" fill="#9ca3af"/>
+                    <circle cx="212" cy="98" r="3" fill="#cd7f32"/>
+                </svg>
+            </div>
+            <div class="opciones">
+                <button onclick="irNivel5('extraer')">A) Extraer el proyectil incrustado en el muro con pinzas de punta suave.</button>
+                <button onclick="irNivel5('ignorar')">B) Enfocarte solo en el rastro de pólvora fría en las manos de la víctima.</button>
+            </div>
+        </div>
+
+        <!-- NIVEL 5 -->
+        <div id="nivel5" class="fase-juego oculto">
+            <h2>Nivel 5: La Trampa del Pasadizo</h2>
+            <div id="descNivel5"></div>
+            <div class="ilustracion">
+                <svg viewBox="0 0 400 200" width="100%" height="100%">
+                    <rect width="400" height="200" fill="#030406"/>
+                    <!-- Puerta de piedra abriéndose -->
+                    <rect x="140" y="30" width="120" height="170" fill="#1e222b" stroke="#3a4150"/>
+                    <rect x="150" y="30" width="50" height="170" fill="#0a0c10"/>
+                    <!-- Escalones hacia la oscuridad -->
+                    <polygon points="150,140 200,140 200,150 150,150" fill="#151821"/>
+                    <polygon points="150,160 200,160 200,170 150,170" fill="#11131a"/>
+                    <!-- Linterna iluminando huellas -->
+                    <ellipse cx="175" cy="150" rx="20" ry="8" fill="#ffffcc" opacity="0.2"/>
+                </svg>
+            </div>
+            <div class="opciones">
+                <button onclick="irNivel6('explorar')">A) Entrar al pasadizo subterráneo recolectando muestras del suelo.</button>
+                <button onclick="irNivel6('bloquear')">B) Bloquear la entrada del pasadizo y ordenar el aislamiento del ala norte.</button>
+            </div>
+        </div>
+
+        <!-- NIVEL 6 -->
+        <div id="nivel6" class="fase-juego oculto">
+            <h2>Nivel 6: Dactiloscopia Avanzada</h2>
+            <div id="descNivel6"></div>
+            <div class="ilustracion">
+                <svg viewBox="0 0 400 200" width="100%" height="100%">
+                    <rect width="400" height="200" fill="#0f1117"/>
+                    <!-- Efecto de Lupa mostrando Huella Digital Detallada -->
+                    <circle cx="200" cy="100" r="70" fill="#181d28" stroke="#4fecda" stroke-width="3"/>
+                    <!-- Líneas de la huella digital -->
+                    <path d="M170,100 Q200,60 230,100 M160,110 Q200,45 240,110 M180,90 Q200,75 220,90 M190,110 Q200,95 210,110" fill="none" stroke="#ff3333" stroke-width="2" opacity="0.8"/>
+                    <!-- Mango de la lupa -->
+                    <rect x="250" y="150" width="15" height="60" fill="#374151" transform="rotate(-45 250 150)"/>
+                </svg>
+            </div>
+            <div class="opciones">
+                <button onclick="irNivel7('revelar')">A) Utilizar reactivo magnético negro para fijar los patrones dactilares.</button>
+                <button onclick="irNivel7('saltar')">B) Prescindir del análisis dactilar para no contaminar la pluma metálica.</button>
+            </div>
+        </div>
+
+        <!-- NIVEL 7 -->
+        <div id="nivel7" class="fase-juego oculto">
+            <h2>Nivel 7: Telecomunicaciones</h2>
+            <div id="descNivel7"></div>
+            <div class="ilustracion">
+                <svg viewBox="0 0 400 200" width="100%" height="100%">
+                    <rect width="400" height="200" fill="#080a0f"/>
+                    <!-- Interfaz de Pantalla de Datos Terminal -->
+                    <rect x="40" y="20" width="320" height="160" fill="#111" stroke="#333" stroke-width="2"/>
+                    <text x="60" y="50" fill="#00ffcc" font-size="12" font-family="monospace">> LOG DE LLAMADAS ENTRANTES - 22:15 PM</text>
+                    <text x="60" y="80" fill="#ff3333" font-size="11" font-family="monospace">> ID: CELULAR ANTENA CENTRAL [DESCONOCIDO]</text>
+                    <text x="60" y="110" fill="#fff" font-size="11" font-family="monospace">> DURACIÓN: 42 SEGUNDOS - ENLACE TERMINADO</text>
+                    <!-- Línea de carga simulación -->
+                    <rect x="60" y="140" width="280" height="15" fill="#222"/>
+                    <rect x="60" y="140" width="210" height="15" fill="#00ffcc"/>
+                </svg>
+            </div>
+            <div class="opciones">
+                <button onclick="irNivel8('triangular')">A) Triangular la señal utilizando los repetidores rurales de la zona.</button>
+                <button onclick="irNivel8('archivar')">B) Archivar el registro telefónico como un desvío de llamadas irrelevante.</button>
+            </div>
+        </div>
+
+        <!-- NIVEL 8 -->
+        <div id="nivel8" class="fase-juego oculto">
+            <h2>Nivel 8: El Careo Físico</h2>
+            <div id="descNivel8"></div>
+            <div class="ilustracion">
+                <svg viewBox="0 0 400 200" width="100%" height="100%">
+                    <rect width="400" height="200" fill="#121620"/>
+                    <!-- Mesa de Interrogatorios Realista con Luz Cenital -->
+                    <polygon points="120,200 280,200 250,130 150,130" fill="#1e2330"/>
+                    <!-- Lámpara y haz de luz directo cónico -->
+                    <polygon points="200,0 120,130 280,130 200,0" fill="#fff" opacity="0.08"/>
+                    <!-- Siluetas enfrentadas -->
+                    <path d="M80,200 C80,160 110,150 130,200 Z" fill="#0a0c10"/>
+                    <path d="M320,200 C320,160 290,150 270,200 Z" fill="#0a0c10"/>
+                </svg>
+            </div>
+            <div class="opciones">
+                <button onclick="irNivel9('presionar_e')">A) Romper la coartada de Elena usando los registros de red móvil.</button>
+                <button onclick="irNivel9('presionar_c')">B) Presionar al mayordomo Carlos exhibiendo el peritaje técnico del reloj.</button>
+            </div>
+        </div>
+
+        <!-- NIVEL 9 -->
+        <div id="nivel9" class="fase-juego oculto">
+            <h2>Nivel 9: El Quiebre Psicológico</h2>
+            <div id="descNivel9"></div>
+            <div class="ilustracion">
+                <svg viewBox="0 0 400 200" width="100%" height="100%">
+                    <rect width="400" height="200" fill="#050609"/>
+                    <!-- Rostro en penumbra/perfil de sospechoso expresivo -->
+                    <path d="M150,50 C160,50 170,60 175,70 C180,80 175,100 185,110 C195,120 210,120 215,135 C220,150 200,170 190,190 L130,190 Z" fill="#1c202e"/>
+                    <!-- Gota de sudor fluyendo -->
+                    <path d="M178,95 C178,100 175,105 175,105 C175,105 172,100 172,95 C172,90 178,90 178,95 Z" fill="#00ffcc" opacity="0.7"/>
+                </svg>
+            </div>
+            <div class="opciones">
+                <button onclick="irNivel10('trampa_final')">A) Declarar falsamente que un testigo externo vio salir a alguien hacia el muelle.</button>
+                <button onclick="irNivel10('cierre_directo')">B) Terminar el interrogatorio y proceder directamente al dictamen oficial.</button>
+            </div>
+        </div>
+
+        <!-- NIVEL 10 -->
+        <div id="nivel10" class="fase-juego oculto">
+            <h2>Nivel 10: Veredicto en el Cobertizo del Muelle</h2>
+            <p>La investigación liderada por tu equipo ha llegado a su punto crítico. Los cabos sueltos se han cerrado. Basándote estrictamente en la cadena de custodia de las evidencias recolectadas, emite la orden de captura definitiva:</p>
+            <div class="ilustracion">
+                <svg viewBox="0 0 400 200" width="100%" height="100%">
+                    <rect width="400" height="200" fill="#020305"/>
+                    <!-- Muelle con mar embravecido -->
+                    <rect x="0" y="150" width="400" height="50" fill="#0b111e"/>
+                    <path d="M0,150 Q50,140 100,150 Q150,160 200,150 Q250,140 300,150 Q350,160 400,150" stroke="#1e293b" stroke-width="3" fill="none"/>
+                    <!-- Postes del muelle siluetas -->
+                    <rect x="80" y="110" width="15" height="40" fill="#111"/>
+                    <rect x="280" y="110" width="15" height="40" fill="#111"/>
+                    <!-- Esposas abiertas metálicas detalladas -->
+                    <circle cx="170" cy="80" r="20" fill="none" stroke="#9ca3af" stroke-width="4"/>
+                    <circle cx="230" cy="80" r="20" fill="none" stroke="#9ca3af" stroke-width="4"/>
+                    <path d="M190,80 L210,80" stroke="#9ca3af" stroke-width="4"/>
+                </svg>
+            </div>
+            <div class="opciones" id="opcionesFinales">
+                <!-- Inyección dinámica de botones finales según rendimiento -->
+            </div>
+        </div>
+
+        <!-- PANTALLA DE RESULTADOS -->
+        <div id="pantallaFinal" class="fase-juego oculto">
+            <h2 id="tituloFinal">Resolución de la Fiscalía</h2>
+            <p id="textoFinal"></p>
+            <div class="opciones">
+                <button onclick="reiniciarJuego()" style="text-align: center; border-color: var(--neon-red);">Volver a la Pantalla de Inicio</button>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE INVENTARIO REQUERIDA -->
+        <div class="inventario" id="inventarioCaja">
+            <strong>Evidencias recolectadas:</strong> <span id="pistasTexto">Ninguna evidencia registrada.</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let controlCaso = {
+        rutaInicial: "",
+        analisisLab: "",
+        proyectilRecuperado: false,
+        subterraneoExplorado: false,
+        dactiloscopiaExitosa: false,
+        triangulacionCompleta: false,
+        listaPistas: []
+    };
+
+    function comenzarJuego() {
+        document.getElementById('pantallaInicio').classList.add('oculto');
+        document.getElementById('areaJuego').classList.remove('oculto');
+        document.getElementById('nivel1').classList.remove('oculto');
+    }
+
+    function refrescarInventarioUI() {
+        let contenedor = document.getElementById('pistasTexto');
+        contenedor.innerText = controlCaso.listaPistas.length === 0 ? "Ninguna evidencia registrada." : controlCaso.listaPistas.join(' | ');
+    }
+
+    function avanzarFase(actual, siguiente, tituloNivel) {
+        document.getElementById(actual).classList.add('oculto');
+        document.getElementById(siguiente).classList.remove('oculto');
+        document.getElementById('badgeNivel').innerText = tituloNivel;
+    }
+
+    // N1 -> N2
+    function irNivel2(opcion) {
+        controlCaso.rutaInicial = opcion;
+        let d2 = document.getElementById('descNivel2');
+        if(opcion === 'perimetro') {
+            controlCaso.listaPistas.push("Patrón de Pisada Talla 43");
+            d2.innerHTML = `<p><strong>Evidencia Física Asegurada:</strong> Al inspeccionar el lodo, hallas huellas de botas militares de gran tamaño. Al ingresar a la escena del crimen, el cuerpo de Arthur Blackwood presenta rigidez inicial. Tienes el reloj de bolsillo y la copa listos para análisis.</p>`;
+        } else {
+            controlCaso.listaPistas.push("Curva Térmica Cadavérica");
+            d2.innerHTML = `<p><strong>Evidencia Forense Asegurada:</strong> El termómetro rectal demuestra que el deceso ocurrió al menos dos horas antes de dar aviso a la policía. El reloj de la escena parece marcar un desfase artificial. Examinas los objetos adyacentes.</p>`;
+        }
+        refrescarInventarioUI();
+        avanzarFase('nivel1', 'nivel2', 'Nivel 2');
+    }
+
+    // N2 -> N3
+    function irNivel3(pista) {
+        let d3 = document.getElementById('descNivel3');
+        if(pista === 'reloj') {
+            controlCaso.listaPistas.push("Corona Forzada a Presión");
+            d3.innerHTML = `<p><strong>Evidencia Mecánica:</strong> La corona del reloj tiene marcas de herramientas micrométricas. Trasladas las muestras recolectadas directamente al kit químico del maletín.</p>`;
+        } else {
+            controlCaso.listaPistas.push("Fluido Orgánico Ambarino");
+            d3.innerHTML = `<p><strong>Evidencia Química:</strong> El líquido recuperado despide vapores inusuales. Lo dispones sobre la gradilla de análisis químico inmediato.</p>`;
+        }
+        refrescarInventarioUI();
+        avanzarFase('nivel2', 'nivel3', 'Nivel 3');
+    }
+
+    // M3 -> N4
+    function irNivel4(metodo) {
+        controlCaso.analisisLab = metodo;
+        let d4 = document.getElementById('descNivel4');
+        if(metodo === 'quimico') {
+            controlCaso.listaPistas.push("Positivo Cianuro de Potasio");
+            d4.innerHTML = `<p><strong>Resultados del Laboratorio:</strong> Se confirma una dosis letal de veneno en el residuo de la copa. No obstante, detectas un pequeño orificio de impacto balístico oculto detrás del marco de roble.</p>`;
+        } else {
+            controlCaso.listaPistas.push("Ajuste Manual Cronométrico");
+            d4.innerHTML = `<p><strong>Resultados del Laboratorio:</strong> Las manecillas fueron manipuladas hacia atrás de forma física. Al mover el mueble del escritorio para documentar el ángulo, descubres un orificio de bala en el revestimiento.</p>`;
+        }
+        refrescarInventarioUI();
+        avanzarFase('nivel3', 'nivel4', 'Nivel 4');
+    }
+
+    // N4 -> N5
+    function irNivel5(opcion) {
+        let d5 = document.getElementById('descNivel5');
+        if(opcion === 'extraer') {
+            controlCaso.proyectilRecuperado = true;
+            controlCaso.listaPistas.push("Plomo Calibre .22 Corto");
+            d5.innerHTML = `<p><strong>Evidencia Recuperada:</strong> Extraes una bala deformada que confirma que hubo un disparo silenciado en la habitación. Detrás de la estantería móvil de libros, un resorte salta dejando expuesta una puerta de piedra.</p>`;
+        } else {
+            d5.innerHTML = `<p>Decides no alterar el muro. Al apoyarte sobre el panel de madera para redactar el informe, el mecanismo cede revelando un pasadizo subterráneo que desciende a los cimientos.</p>`;
+        }
+        refrescarInventarioUI();
+        avanzarFase('nivel4', 'nivel5', 'Nivel 5');
+    }
+
+    // N5 -> N6
+    function irNivel6(opcion) {
+        let d6 = document.getElementById('descNivel6');
+        if(opcion === 'explorar') {
+            controlCaso.subterraneoExplorado = true;
+            controlCaso.listaPistas.push("Llave duplicada del Sótano");
+            d6.innerHTML = `<p><strong>Exploración del Pasadizo:</strong> En el piso subterráneo frío, localizas una llave de bronce grabada con las iniciales de la casa. Regresas al despacho para procesar las superficies pulidas del escritorio.</p>`;
+        } else {
+            d6.innerHTML = `<p>Sellas la entrada para evitar riesgos tácticos. Te concentras en procesar la pluma y los tinteros de plata del escritorio del millonario.</p>`;
+        }
+        refrescarInventarioUI();
+        avanzarFase('nivel5', 'nivel6', 'Nivel 6');
+    }
+
+    // N6 -> N7
+    function irNivel7(opcion) {
+        let d7 = document.getElementById('descNivel7');
+        if(opcion === 'revelar') {
+            controlCaso.dactiloscopiaExitosa = true;
+            controlCaso.listaPistas.push("Crestas Dactilares de Carlos");
+            d7.innerHTML = `<p><strong>Evidencia Biométrica:</strong> El polvo magnético revela huellas claras del mayordomo en áreas donde él declaró no haber tenido contacto. Procedes a interceptar las comunicaciones del módem local.</p>`;
+        } else {
+            d7.innerHTML = `<p>Evitas el reactivo para preservar la pureza de los materiales. Abres la computadora portátil de la víctima para rastrear su actividad de red inalámbrica.</p>`;
+        }
+        refrescarInventarioUI();
+        avanzarFase('nivel6', 'nivel7', 'Nivel 7');
+    }
+
+    // N7 -> N8
+    function irNivel7(opcion) {
+        let d7 = document.getElementById('descNivel7');
+        if(opcion === 'revelar') {
+            controlCaso.dactiloscopiaExitosa = true;
+            controlCaso.listaPistas.push("Impronta Dactilar de Carlos");
+            d7.innerHTML = `<p><strong>Evidencia Dactiloscópica:</strong> Huellas claras del mayordomo aparecen en el reverso del reloj forzado. Te mueves de inmediato a la central de telecomunicaciones de la Mansión.</p>`;
+        } else {
+            d7.innerHTML = `<p>Conservas la pluma sin químicos. Te diriges a la oficina de seguridad para revisar los logs de comunicaciones entrantes y salientes de esa noche.</p>`;
+        }
+        refrescarInventarioUI();
+        avanzarFase('nivel6', 'nivel7', 'Nivel 7');
+    }
+
+    // N7 -> N8
+    function irNivel8(opcion) {
+        let d8 = document.getElementById('descNivel8');
+        if(opcion === 'triangular') {
+            controlCaso.triangulacionCompleta = true;
+            controlCaso.listaPistas.push("Llamada desde Celular de Elena");
+            d8.innerHTML = `<p><strong>Evidencia de Red:</strong> La antena rural demuestra que el celular de Elena estuvo operativo en el ala del despacho a las 10:14 p.m., destruyendo su coartada. Convocas a Elena y a Carlos a la sala de careo bajo aislamiento técnico.</p>`;
+        } else {
+            d8.innerHTML = `<p>Pasas por alto la red telefónica. Convocas a los dos únicos sospechosos al área de interrogación para buscar una contradicción directa mediante presión verbal.</p>`;
+        }
+        refrescarInventarioUI();
+        avanzarFase('nivel7', 'nivel8', 'Nivel 8');
+    }
+
+    // N8 -> N9
+    function irNivel9(opcion) {
+        let d9 = document.getElementById('descNivel9');
+        if(opcion === 'presionar_e') {
+            d9.innerHTML = `<p>Al confrontar a Elena con la geolocalización de su teléfono móvil, su respiración se acelera y sus respuestas pierden coherencia legal. Muestra signos inminentes de quiebre psicológico.</p>`;
+        } else {
+            d9.innerHTML = `<p>Carlos sostiene la mirada con frialdad rígida, manteniendo su versión de que estuvo ordenando las bodegas inferiores durante toda la noche de la tormenta.</p>`;
+        }
+        avanzarFase('nivel8', 'nivel9', 'Nivel 9');
+    }
+
+    // M9 -> N10
+    function irNivel10(opcion) {
+        let opciones = document.getElementById('opcionesFinales');
+        opciones.innerHTML = "";
+
+        // EVALUACIÓN DE COMPLEJIDAD Y RUTA CRÍTICA RECOLECTADA
+        let tienePisadas = controlCaso.listaPistas.includes("Patrón de Pisada Talla 43");
+        let tieneBalistica = controlCaso.proyectilRecuperado;
+        let tieneHuellas = controlCaso.dactiloscopiaExitosa;
+        let tieneCelular = controlCaso.triangulacionCompleta;
+
+        if (tienePisadas && tieneBalistica && tieneHuellas && tieneCelular) {
+            // Caso perfecto: Máximo nivel de pruebas cruzadas descubiertas
+            opciones.innerHTML = `
+                <button onclick="cerrarCasoDefinitivo(true, '¡VICTORIA CRÍTICA E IMPECABLE! Cruzando la balística del proyectil, el cianuro, las huellas de Carlos y la posición satelital de Elena, demostraste un complot de coautoría. Carlos manipuló los indicios físicos y disparó el arma silenciada, mientras que Elena administró el veneno químico. Ninguno pudo escapar de la red forense.')">A) Ejecutar arresto conjunto de Carlos y Elena por Coautoría Calificada.</button>
+                <button onclick="cerrarCasoDefinitivo(false, '¡ERROR DE EVALUACIÓN FISCAL! Al procesar solo al mayordomo Carlos por el disparo, Elena utilizó las deficiencias del acta judicial para eludir los cargos de envenenamiento y cobrar las pólizas internacionales.')">B) Arrestar únicamente a Carlos basándote en la balística y dactiloscopia.</button>
+            `;
+        } else if (tieneHuellas || tieneCelular) {
+            // Caso intermedio: Pruebas suficientes para condena parcial
+            opciones.innerHTML = `
+                <button onclick="cerrarCasoDefinitivo(true, '¡VICTORIA TÁCTICA! Tus indicios biométricos permitieron procesar al ejecutor material, Carlos, aunque la falta de registro del pasadizo dejó cabos sueltos sobre la participación directa de Elena.')">A) Ordenar la aprehensión inmediata de Carlos por alteración y ejecución material.</button>
+                <button onclick="cerrarCasoDefinitivo(false, '¡PROCESO RECHAZADO! Acusaste a Elena sin los registros de antena consolidados; sus defensores desestimaron el caso penal por falta de consistencia probatoria.')">B) Arrestar a Elena basándote en sospechas económicas abstractas.</button>
+            `;
+        } else {
+            // Caso deficiente: El jugador evadió o erró la recolección
+            opciones.innerHTML = `
+                <button onclick="cerrarCasoDefinitivo(false, '¡COLAPSO DEL EXPEDIENTE! No reuniste elementos físicos vinculantes. La fiscalía cerró provisionalmente el caso por falta de pruebas consistentes y el sospechoso huyó.')">A) Intentar arresto general por presunción situacional.</button>
+            `;
+        }
+
+        avanzarFase('nivel9', 'nivel10', 'Nivel 10');
+    }
+
+    function cerrarCasoDefinitivo(victoria, veredictoTexto) {
+        avanzarFase('nivel10', 'pantallaFinal', 'Fin');
+        let tFinal = document.getElementById('tituloFinal');
+        let pFinal = document.getElementById('textoFinal');
+
+        if(victoria) {
+            tFinal.innerText = "CASO RESUELTO CON ÉXITO";
+            tFinal.style.color = "var(--text-muted)";
+            pFinal.innerHTML = `🏆 <strong>Dictamen Concluido:</strong><br><br>${veredictoTexto}`;
+        } else {
+            tFinal.innerText = "EXPEDIENTE RECHAZADO / GAME OVER";
+            tFinal.style.color = "var(--neon-red)";
+            pFinal.innerHTML = `❌ <strong>Fallo en la Cadena de Custodia:</strong><br><br>${veredictoTexto}`;
+        }
+    }
+
+    function reiniciarJuego() {
+        controlCaso.rutaInicial = "";
+        controlCaso.analisisLab = "";
+        controlCaso.proyectilRecuperado = false;
+        controlCaso.subterraneoExplorado = false;
+        controlCaso.dactiloscopiaExitosa = false;
+        controlCaso.triangulacionCompleta = false;
+        controlCaso.listaPistas = [];
+        refrescarInventarioUI();
+        
+        document.getElementById('pantallaFinal').classList.add('oculto');
+        document.getElementById('areaJuego').classList.add('oculto');
+        document.getElementById('pantallaInicio').classList.remove('oculto');
+    }
+</script>
+
+</body>
+</html>
